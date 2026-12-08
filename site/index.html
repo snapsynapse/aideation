@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIdeation - Launch Your Creative AI Assistant</title>
+    <meta name="description" content="AI-powered ideation assistant available on Claude and ChatGPT platforms">
+    <style>
+        /* ==================== VARIABLES & RESET ==================== */
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --claude-color: #ff6b35;
+            --chatgpt-color: #10a37f;
+            --lovable-color: #ec4899;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #1e293b 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        /* ==================== UTILITY CLASSES ==================== */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        .fade-out { animation: fadeOut 0.3s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        /* ==================== MAIN CONTAINER ==================== */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* ==================== AUTO-LAUNCH UI ==================== */
+        .launch-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #334155;
+        }
+        
+        .launch-card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .countdown {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .platform-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 25px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        
+        .platform-badge.claude { background: var(--claude-color); }
+        .platform-badge.chatgpt { background: var(--chatgpt-color); }
+        .platform-badge.lovable { background: var(--lovable-color); }
+        
+        .cancel-btn {
+            background: transparent;
+            border: 2px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+        
+        .cancel-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        /* ==================== PLATFORM SELECTOR ==================== */
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .platform-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-decoration: none;
+            color: var(--text-color);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .platform-card:hover::before {
+            left: 100%;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .platform-card.claude {
+            border-image: linear-gradient(135deg, var(--claude-color), #ff8660) 1;
+        }
+        
+        .platform-card.chatgpt {
+            border-image: linear-gradient(135deg, var(--chatgpt-color), #20c997) 1;
+        }
+        
+        .platform-card.lovable {
+            border-image: linear-gradient(135deg, var(--lovable-color), #f472b6) 1;
+            opacity: 0.7;
+        }
+        
+        .platform-card:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .platform-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .platform-card p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge.recommended {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .badge.mobile {
+            background: var(--chatgpt-color);
+            color: white;
+        }
+        
+        .badge.beta {
+            background: var(--lovable-color);
+            color: white;
+        }
+        
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .platform-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .platform-card {
+                padding: 20px;
+            }
+            
+            .launch-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ==================== AUTO-LAUNCH UI ==================== -->
+        <div id="quick-launch" class="hidden">
+            <div class="launch-card fade-in">
+                <h2>Launching AIdeation...</h2>
+                <div class="countdown" id="countdown">5</div>
+                <div class="platform-badge" id="detected-platform"></div>
+                <p style="color: var(--text-muted); margin: 20px 0;">
+                    Redirecting to your optimal platform in <span id="countdown-text">5</span> seconds
+                </p>
+                <button class="cancel-btn" onclick="cancelRedirect()">
+                    Choose Different Platform
+                </button>
+            </div>
+        </div>
+        
+        <!-- ==================== PLATFORM SELECTOR ==================== -->
+        <div id="platform-selector">
+            <div class="header fade-in">
+                <h1>AIdeation</h1>
+                <p>Your AI-powered ideation assistant - Choose your preferred platform to get started</p>
+            </div>
+            
+            <div class="platform-grid">
+                <a href="#" id="claude-link" class="platform-card claude fade-in">
+                    <div class="platform-icon">🎯</div>
+                    <h3>Claude</h3>
+                    <p>Full-featured artifact experience with rich interactions</p>
+                    <span class="badge recommended">Recommended for Desktop</span>
+                </a>
+                
+                <a href="#" id="chatgpt-link" class="platform-card chatgpt fade-in">
+                    <div class="platform-icon">💬</div>
+                    <h3>ChatGPT</h3>
+                    <p>CustomGPT optimized for conversations and mobile use</p>
+                    <span class="badge mobile">Great for Mobile</span>
+                </a>
+                
+                <a href="#" id="lovable-link" class="platform-card lovable fade-in" style="display: none;">
+                    <div class="platform-icon">💝</div>
+                    <h3>Lovable</h3>
+                    <p>Next-generation experience (coming soon)</p>
+                    <span class="badge beta">Beta</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIGURATION VARIABLES ====================
+        // Update these URLs as needed
+        const APP_LINKS = {
+            claude: 'https://claude.ai/public/artifacts/546c147f-0492-4e76-bfa9-317df2a16920',
+            chatgpt: 'https://chatgpt.com/g/g-685f540b1ddc8191b2e5c64e00e52824-aideation',
+            lovable: '#', // Not yet published - update when ready
+        };
+        
+        // Platform detection preferences
+        const DETECTION_CONFIG = {
+            autoRedirectDelay: 5000, // 5 seconds
+            enableMobilePreference: true,
+            enableSessionMemory: true,
+            showLovable: false, // Set to true when Lovable is ready
+        };
+        
+        // ==================== GLOBAL VARIABLES ====================
+        let countdownTimer;
+        let redirectTimer;
+        let detectedPlatform = null;
+        
+        // ==================== PLATFORM DETECTION ====================
+        function detectOptimalPlatform() {
+            const ua = navigator.userAgent.toLowerCase();
+            const mobile = /mobile|android|iphone|ipad|tablet/.test(ua);
+            const tablet = /ipad|tablet/.test(ua);
+            
+            // Check for stored user preference
+            const storedPreference = DETECTION_CONFIG.enableSessionMemory ? 
+                localStorage.getItem('aideation-preferred-platform') : null;
+            
+            if (storedPreference && APP_LINKS[storedPreference]) {
+                return {
+                    platform: storedPreference,
+                    reason: 'user-preference',
+                    confidence: 1.0
+                };
+            }
+            
+            // Mobile/tablet users often prefer ChatGPT for better mobile experience
+            if (DETECTION_CONFIG.enableMobilePreference && (mobile || tablet)) {
+                return {
+                    platform: 'chatgpt',
+                    reason: 'mobile-optimized',
+                    confidence: 0.8
+                };
+            }
+            
+            // Desktop users get Claude for full artifact experience
+            return {
+                platform: 'claude',
+                reason: 'desktop-optimal',
+                confidence: 0.7
+            };
+        }
+        
+        // ==================== URL PARAMETER HANDLING ====================
+        function getUrlParameters() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                platform: params.get('platform'),
+                forceChoose: params.has('force-choose'),
+                source: params.get('source') || 'direct'
+            };
+        }
+        
+        // ==================== COUNTDOWN & REDIRECT LOGIC ====================
+        function startAutoRedirect(targetPlatform, reason) {
+            detectedPlatform = targetPlatform;
+            
+            // Update UI
+            document.getElementById('quick-launch').classList.remove('hidden');
+            document.getElementById('platform-selector').classList.add('hidden');
+            
+            const platformBadge = document.getElementById('detected-platform');
+            platformBadge.textContent = `Launching ${targetPlatform.charAt(0).toUpperCase() + targetPlatform.slice(1)}`;
+            platformBadge.className = `platform-badge ${targetPlatform}`;
+            
+            // Start countdown
+            let seconds = 5;
+            const countdownElement = document.getElementById('countdown');
+            const countdownTextElement = document.getElementById('countdown-text');
+            
+            countdownTimer = setInterval(() => {
+                seconds--;
+                countdownElement.textContent = seconds;
+                countdownTextElement.textContent = seconds;
+                
+                if (seconds <= 0) {
+                    clearInterval(countdownTimer);
+                    executeRedirect(targetPlatform);
+                }
+            }, 1000);
+            
+            // Track the detection for analytics
+            trackEvent('auto-redirect-started', {
+                platform: targetPlatform,
+                reason: reason,
+                source: getUrlParameters().source
+            });
+        }
+        
+        function executeRedirect(platform) {
+            // Save user preference
+            if (DETECTION_CONFIG.enableSessionMemory) {
+                localStorage.setItem('aideation-preferred-platform', platform);
+            }
+            
+            // Track redirect
+            trackEvent('redirect-executed', {
+                platform: platform,
+                method: 'auto-redirect'
+            });
+            
+            // Execute redirect
+            window.location.href = APP_LINKS[platform];
+        }
+        
+        function cancelRedirect() {
+            // Clear timers
+            if (countdownTimer) clearInterval(countdownTimer);
+            if (redirectTimer) clearTimeout(redirectTimer);
+            
+            // Show platform selector
+            document.getElementById('quick-launch').classList.add('hidden');
+            document.getElementById('platform-selector').classList.remove('hidden');
+            
+            trackEvent('auto-redirect-cancelled', {
+                platform: detectedPlatform,
+                source: getUrlParameters().source
+            });
+        }
+        
+        // ==================== MANUAL PLATFORM SELECTION ====================
+        function setupPlatformLinks() {
+            // Set up platform links
+            document.getElementById('claude-link').href = APP_LINKS.claude;
+            document.getElementById('chatgpt-link').href = APP_LINKS.chatgpt;
+            
+            if (DETECTION_CONFIG.showLovable) {
+                document.getElementById('lovable-link').style.display = 'block';
+                document.getElementById('lovable-link').href = APP_LINKS.lovable;
+            }
+            
+            // Add click tracking
+            document.querySelectorAll('.platform-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    const platform = this.id.replace('-link', '');
+                    
+                    // Save preference
+                    if (DETECTION_CONFIG.enableSessionMemory) {
+                        localStorage.setItem('aideation-preferred-platform', platform);
+                    }
+                    
+                    trackEvent('manual-platform-selected', {
+                        platform: platform,
+                        source: getUrlParameters().source
+                    });
+                });
+            });
+        }
+        
+        // ==================== ANALYTICS TRACKING ====================
+        function trackEvent(eventName, properties = {}) {
+            // Simple analytics - replace with your preferred analytics service
+            console.log('Analytics Event:', eventName, properties);
+            
+            // Example: Google Analytics 4
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, properties);
+            }
+            
+            // Example: Simple fetch to your analytics endpoint
+            // fetch('/analytics', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ event: eventName, properties })
+            // }).catch(console.error);
+        }
+        
+        // ==================== INITIALIZATION ====================
+        function init() {
+            const urlParams = getUrlParameters();
+            
+            // Setup platform links first
+            setupPlatformLinks();
+            
+            // Handle direct platform parameter
+            if (urlParams.platform && APP_LINKS[urlParams.platform]) {
+                trackEvent('direct-link-redirect', {
+                    platform: urlParams.platform,
+                    source: urlParams.source
+                });
+                window.location.href = APP_LINKS[urlParams.platform];
+                return;
+            }
+            
+            // Handle force-choose parameter
+            if (urlParams.forceChoose) {
+                trackEvent('forced-platform-selection', {
+                    source: urlParams.source
+                });
+                return; // Show platform selector
+            }
+            
+            // Detect optimal platform and start auto-redirect
+            const detection = detectOptimalPlatform();
+            
+            // Only auto-redirect if we have reasonable confidence
+            if (detection.confidence >= 0.7) {
+                startAutoRedirect(detection.platform, detection.reason);
+            } else {
+                // Show platform selector for uncertain cases
+                trackEvent('uncertain-detection-fallback', {
+                    platform: detection.platform,
+                    reason: detection.reason,
+                    confidence: detection.confidence
+                });
+            }
+        }
+        
+        // ==================== EVENT LISTENERS ====================
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Handle browser back button
+        window.addEventListener('popstate', function() {
+            if (countdownTimer) clearInterval(countdownTimer);
+            if (redirectTimer) clearTimeout(redirectTimer);
+        });
+        
+        // Handle page visibility change (pause countdown when tab not visible)
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && countdownTimer) {
+                clearInterval(countdownTimer);
+            }
+        });
+    </script>
+</body>
+</html>
