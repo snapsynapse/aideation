@@ -10,6 +10,7 @@ This repository is the record. Nothing here is maintained, and none of the hoste
 
 ## What it was
 
+- A placeholder page at aideation.dev, April 2025: "something that blends AI, systems thinking, and unapologetically weird ideas," with a contact form.
 - A free ChatGPT Custom GPT, launched June 28, 2025.
 - A Claude Artifact with its own interface, summer 2025.
 - A Perplexity Space, 2025.
@@ -30,8 +31,12 @@ The instructions drew on lateral thinking card decks and methods (Creative Whack
 | `instructions/2026-10-chatgpt-plugin-skill.md` | The private ChatGPT plugin's skill text, version 0.15.2 |
 | `artifact/aideation-app.tsx` | Source of the Claude Artifact (React) |
 | `site/index.html` | The aideation.dev landing page that routed visitors |
+| `site/robots.txt` | The aideation.dev robots file |
+| `site/2025-04-placeholder/` | The April 2025 placeholder page and its contact form (`index.html`, `index.php`, `send.php`) |
 | `references/just-do-the-thing.pdf` | *Just Do The Thing: A Guide* (2017), the book later versions were given as a reference file |
 | `assets/` | Logo and screenshots |
+
+The addresses in `site/2025-04-placeholder/send.php` were changed to snapsynapse@gmail.com in December 2026; the original sent to contact@ and from no-reply@ the site's own domain.
 
 ## Why it ended
 
