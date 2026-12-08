@@ -1,6 +1,6 @@
 # AIdeation: ChatGPT plugin skill, version 0.15.2 (October 2026)
 
-The skill text of the private ChatGPT plugin, read on 2026-10-13. It was never published. It keeps the original wording "the least useful intervention"; the intended meaning was the smallest useful intervention. The reference PDF it mentions is not part of this repository.
+The skill text of the private ChatGPT plugin, read on 2026-10-13. It was never published. It keeps the original wording "the least useful intervention"; the intended meaning was the smallest useful intervention. The reference PDF it mentions is in this repository at `references/just-do-the-thing.pdf`.
 
 ```markdown
 ---

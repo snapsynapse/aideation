@@ -1,6 +1,6 @@
 # AIdeation
 
-[![Project Status: Unsupported](https://www.repostatus.org/badges/latest/unsupported.svg)](https://www.repostatus.org/#unsupported)
+[![Project Status: Unsupported](https://www.repostatus.org/badges/latest/unsupported.svg)](https://www.repostatus.org/#project-statuses)
 
 AIdeation was a free thinking partner for getting unstuck. People brought it half an idea, and it helped them find the next move without taking the idea away from them. Sam Rogers built it at Snap Synapse in June 2025 and retired it in December 2026.
 
@@ -30,9 +30,8 @@ The instructions drew on lateral thinking card decks and methods (Creative Whack
 | `instructions/2026-10-chatgpt-plugin-skill.md` | The private ChatGPT plugin's skill text, version 0.15.2 |
 | `artifact/aideation-app.tsx` | Source of the Claude Artifact (React) |
 | `site/index.html` | The aideation.dev landing page that routed visitors |
+| `references/just-do-the-thing.pdf` | *Just Do The Thing: A Guide* (2017), the book later versions were given as a reference file |
 | `assets/` | Logo and screenshots |
-
-The *Just Do The Thing* PDF that later versions included isn't part of this repository.
 
 ## Why it ended
 
@@ -43,5 +42,7 @@ The record post: https://sam-rogers.com/aideation-for-the-record
 ## License
 
 Code (`artifact/`, `site/`) is under the [MIT License](LICENSE). Instructions, text and images are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+*Just Do The Thing* (`references/just-do-the-thing.pdf`) is not under either license. It's Copyright 2017 Clear Mind Publishing LLC, All Rights Reserved, included here by its author as the reference file AIdeation used.
 
 Part of a season of pruning at [Snap Synapse](https://snapsynapse.com/).
